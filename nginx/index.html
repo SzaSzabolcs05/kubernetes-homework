@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kubernetes Two-Tier App (uwe3eq)</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 20px; }
+        button { padding: 10px 16px; margin: 5px; cursor: pointer; font-size: 14px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Kubernetes Cloud-Native Homework - uwe3eq</h1>
+    <p>Select an action to test the Python backend through Nginx reverse proxy:</p>
+    <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+    <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+    <button onclick="callApi('/api/compute?seconds=3')">Run Compute (/api/compute?seconds=3)</button>
+    <button onclick="callApi('/health')">Health Check (/health)</button>
+    <h3>Response:</h3>
+    <pre id="output">Click a button above...</pre>
+    <script>
+        async function callApi(endpoint) {
+            const output = document.getElementById('output');
+            output.textContent = 'Loading...';
+            try {
+                const res = await fetch(endpoint);
+                const data = await res.json();
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                output.textContent = 'Error: ' + err;
+            }
+        }
+    </script>
+</body>
+</html>

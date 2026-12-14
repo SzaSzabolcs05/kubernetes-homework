@@ -1,0 +1,67 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  nginx.conf: |
+    events {}
+    http {
+        include       /etc/nginx/mime.types;
+        default_type  application/octet-stream;
+
+        server {
+            listen 80;
+
+            location / {
+                root /usr/share/nginx/html;
+                index index.html;
+            }
+
+            location /api/ {
+                proxy_pass http://python-backend:{{ .Values.python.service.port }};
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+            }
+
+            location /health {
+                proxy_pass http://python-backend:{{ .Values.python.service.port }}/health;
+            }
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>{{ .Values.nginx.htmlTitle }}</title>
+        <style>
+            body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 20px; }
+            button { padding: 10px 16px; margin: 5px; cursor: pointer; font-size: 14px; }
+            pre { background: #f4f4f4; padding: 15px; border-radius: 5px; }
+        </style>
+    </head>
+    <body>
+        <h1>{{ .Values.nginx.htmlTitle }}</h1>
+        <p>Select an action to test the Python backend through Nginx reverse proxy:</p>
+        <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+        <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+        <button onclick="callApi('/api/compute?seconds=3')">Run Compute (/api/compute?seconds=3)</button>
+        <button onclick="callApi('/health')">Health Check (/health)</button>
+        <h3>Response:</h3>
+        <pre id="output">Click a button above...</pre>
+        <script>
+            async function callApi(endpoint) {
+                const output = document.getElementById('output');
+                output.textContent = 'Loading...';
+                try {
+                    const res = await fetch(endpoint);
+                    const data = await res.json();
+                    output.textContent = JSON.stringify(data, null, 2);
+                } catch (err) {
+                    output.textContent = 'Error: ' + err;
+                }
+            }
+        </script>
+    </body>
+    </html>
