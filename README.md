@@ -138,7 +138,7 @@ $ for i in {1..6}; do curl -s http://10.254.0.88:31888/api/info; done
 {"hostname":"python-backend-cbc558598-l65dq","version":"1.0"}
 ```
 
-![Klaszter erőforrások és terheléselosztás](screenshots/01-frontend-loadbalance.png)
+![Klaszter erőforrások és terheléselosztás](screenshots/01.png)
 
 ### 10.2 HPA skálázás és erőforrás-figyelés nagy terhelés alatt
 
@@ -163,7 +163,7 @@ python-backend-cbc558598-vnx6b             451m         26Mi
 python-load-generator-c5c76fcf5-7lkpp      4m           27Mi
 ```
 
-![HPA skálázás és kubectl top pods](screenshots/02-hpa-scale-up.png)
+![HPA skálázás és kubectl top pods](screenshots/02.png)
 
 ### 10.3 Hibatűrés (Podok törlése és automatikus helyreállás)
 
@@ -186,7 +186,7 @@ python-backend-cbc558598-zkjjg             1/1     Running   0          47s
 python-load-generator-75ff8b4b56-z76ct     1/1     Running   0          2m15s
 ```
 
-![Pod törlés és automatikus helyreállás](screenshots/03-pod-recovery.png)
+![Pod törlés és automatikus helyreállás](screenshots/03.png)
 
 ### 10.4 Rolling Update a 2.0-s verzióra és visszaskálázás
 
@@ -203,4 +203,4 @@ $ curl -s http://10.254.0.88:31888/api/info
 {"hostname":"python-backend-8484fd777d-gvkbp","version":"2.0"}
 ```
 
-![Rolling Update a 2.0-s verzióra](screenshots/04-rolling-update.png)
+![Rolling Update a 2.0-s verzióra](screenshots/04.png)
