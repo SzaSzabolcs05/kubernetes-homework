@@ -121,16 +121,18 @@ A `helm uninstall` parancs eltávolítja a chart által létrehozott összes alk
 
 ## 10. Teszteredmények és ellenőrzés
 
-### 10.1 Klaszter erőforrások és terheléselosztás a backend podok között
+### 10.1 Klaszter erőforrások és végpont ellenőrzése
 
-Az Nginx NodePorton (`31888`) keresztül küldött kérések sikeresen elérik a Python backendet, és a válaszok váltakozva érkeznek a különböző backend podoktól:
+A `kubectl get all -n uwe3eq` paranccsal ellenőriztem, hogy minden Deployment, Service, ReplicaSet és a HPA is megfelelően fut a névtérben:
+
+![Klaszter erőforrások és terheléselosztás](screenshots/01.png)
+
+A `curl` kérésekkel ellenőriztem az Nginx NodePorton (`31888`) keresztüli elérést és azt, hogy a kérések több backend pod között oszlanak el:
 
 ```text
 $ curl -s http://10.254.0.88:31888/api/message
 {"application":"Kubernetes homework","message":"Hello from Python!"}
 ```
-
-![Klaszter erőforrások és terheléselosztás](screenshots/01.png)
 
 ### 10.2 HPA skálázás és erőforrás-figyelés nagy terhelés alatt
 
