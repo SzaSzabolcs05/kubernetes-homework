@@ -59,9 +59,9 @@ docker push szszasza/python-homework:2.0
 
 AAz erőforrások sablonként a helm/webapp/templates/ mappában vannak, és a values.yaml-ből kapják az értékeiket:
 
-* **`python-backend` Kezdetben 2 replikával indul, /health végpontra állított readiness és liveness probe-okkal. A python-backend ClusterIP Service az 5001-es portot irányítja a konténer 5000-es portjára.Service-en (`5001`-es port) érhető el.
-* **`nginx-frontend` A hivatalos nginx:alpine image-et használja, az nginx.conf és az index.html pedig a nginx-config ConfigMapből van becsatolva, így módosításkor nem kell újraépíteni az image-et. Kívülről a 31888-as NodePorton érhető el.
-* **`python-load-generator` 1 replikával fut, és a load-generator-config ConfigMapből olvassa be a paramétereket.
+* **`python-backend`** Kezdetben 2 replikával indul, /health végpontra állított readiness és liveness probe-okkal. A python-backend ClusterIP Service az 5001-es portot irányítja a konténer 5000-es portjára.Service-en (`5001`-es port) érhető el.
+* **`nginx-frontend`** A hivatalos nginx:alpine image-et használja, az nginx.conf és az index.html pedig a nginx-config ConfigMapből van becsatolva, így módosításkor nem kell újraépíteni az image-et. Kívülről a 31888-as NodePorton érhető el.
+* **`python-load-generator`** 1 replikával fut, és a load-generator-config ConfigMapből olvassa be a paramétereket.
 
 ## 5. Terhelésgenerálás
 
