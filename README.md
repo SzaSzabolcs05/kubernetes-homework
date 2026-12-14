@@ -128,14 +128,6 @@ Az Nginx NodePorton (`31888`) keresztül küldött kérések sikeresen elérik a
 ```text
 $ curl -s http://10.254.0.88:31888/api/message
 {"application":"Kubernetes homework","message":"Hello from Python!"}
-
-$ for i in {1..6}; do curl -s http://10.254.0.88:31888/api/info; done
-{"hostname":"python-backend-cbc558598-65szq","version":"1.0"}
-{"hostname":"python-backend-cbc558598-l65dq","version":"1.0"}
-{"hostname":"python-backend-cbc558598-65szq","version":"1.0"}
-{"hostname":"python-backend-cbc558598-65szq","version":"1.0"}
-{"hostname":"python-backend-cbc558598-l65dq","version":"1.0"}
-{"hostname":"python-backend-cbc558598-l65dq","version":"1.0"}
 ```
 
 ![Klaszter erőforrások és terheléselosztás](screenshots/01.png)
